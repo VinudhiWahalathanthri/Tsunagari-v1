@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bu1hc24m62k7g"]
+
+[ext_resource type="PackedScene" uid="uid://b158pte4r17b4" path="res://scenes/player.tscn" id="1_uwrxv"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5h11f"]
+
+[node name="Game" type="Node2D" unique_id=522109253]
+
+[node name="Player" parent="." unique_id=1670385525 instance=ExtResource("1_uwrxv")]
+position = Vector2(18, 15)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1924255547]
+position = Vector2(18, 15)
+zoom = Vector2(4, 4)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1225853470]
+position = Vector2(1, 50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1802817632]
+shape = SubResource("WorldBoundaryShape2D_5h11f")
