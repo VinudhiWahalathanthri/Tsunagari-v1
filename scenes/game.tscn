@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dct2qji448xqo" path="res://scenes/platform.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://dd1l1hgtdxmtm" path="res://scenes/Coin.tscn" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://cxnox6n16vme0" path="res://scenes/enemy.tscn" id="6_p57ef"]
+[ext_resource type="FontFile" uid="uid://dyn3sovce7xkl" path="res://fonts/PixelOperator8.ttf" id="7_u5sy4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("2_yqjtg")
@@ -262,6 +263,8 @@ _data = {
 &"move": SubResource("Animation_lbhrr")
 }
 
+[sub_resource type="LabelSettings" id="LabelSettings_5h11f"]
+
 [node name="Game" type="Node2D" unique_id=522109253]
 
 [node name="Player" parent="." unique_id=1670385525 instance=ExtResource("1_uwrxv")]
@@ -350,3 +353,13 @@ autoplay = &"move"
 
 [node name="Enemy" parent="." unique_id=633396033 instance=ExtResource("6_p57ef")]
 position = Vector2(937, -13)
+
+[node name="Label" type="Label" parent="." unique_id=351291838]
+offset_left = -23.0
+offset_top = -31.0
+offset_right = 149.0
+offset_bottom = -15.0
+theme_override_fonts/font = ExtResource("7_u5sy4")
+theme_override_font_sizes/font_size = 8
+text = "Space to jump"
+label_settings = SubResource("LabelSettings_5h11f")
