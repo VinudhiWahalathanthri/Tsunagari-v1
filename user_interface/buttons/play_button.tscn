@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://cghhtotasynxv"]
+
+[node name="Play Button" type="Button" unique_id=408217835]
+text = "PLAY"

@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://b1s3gb05cxd3a"]
+
+[ext_resource type="StyleBox" uid="uid://70ouc3t4dgfn" path="res://user_interface/resources/new_style_box_flat.tres" id="1_873nb"]
+
+[resource]
+PanelContainer/styles/panel = ExtResource("1_873nb")

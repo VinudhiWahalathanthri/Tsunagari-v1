@@ -1,0 +1,36 @@
+Godot sprite sheet guide - one animation per row. Frame size differs per sheet (see below).
+In AnimatedSprite2D > SpriteFrames > 'Add frames from sprite sheet': set Horizontal / Vertical as listed,
+then click only the frames in the row you want (empty cells on the right are transparent padding).
+All sheets share the same height and the knight is horizontally centred in every frame,
+so switching animations between sheets and using flip_h will not make him jump around.
+
+Knight_Movement.png  ->  frame 50x43 px   Horizontal: 12   Vertical: 11
+   row 1: Idle  (10 frames)
+   row 2: Run  (10 frames)
+   row 3: Jump  (3 frames)
+   row 4: JumpFallInbetween  (2 frames)
+   row 5: Fall  (3 frames)
+   row 6: TurnAround  (3 frames)
+   row 7: WallClimb  (7 frames)
+   row 8: WallHang  (1 frames)
+   row 9: WallSlide  (3 frames)
+   row 10: Dash  (2 frames)
+   row 11: Roll  (12 frames)
+
+Knight_Combat.png  ->  frame 92x43 px   Horizontal: 10   Vertical: 6
+   row 1: Attack  (4 frames)
+   row 2: Attack2  (6 frames)
+   row 3: AttackCombo  (10 frames)
+   row 4: CrouchAttack  (4 frames)
+   row 5: Hit  (1 frames)
+   row 6: Death  (10 frames)
+
+Knight_CrouchSlide.png  ->  frame 46x43 px   Horizontal: 8   Vertical: 6
+   row 1: Crouch  (1 frames)
+   row 2: CrouchTransition  (1 frames)
+   row 3: CrouchWalk  (8 frames)
+   row 4: Slide  (2 frames)
+   row 5: SlideTransitionStart  (1 frames)
+   row 6: SlideTransitionEnd  (1 frames)
+
+Note: attack, death and wall-climb use the 'NoMovement' versions (character stays in place) - move the body in code.
