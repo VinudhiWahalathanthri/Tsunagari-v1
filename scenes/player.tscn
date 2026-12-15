@@ -44,6 +44,34 @@ region = Rect2(736, 86, 92, 43)
 atlas = ExtResource("2_dqkch")
 region = Rect2(828, 86, 92, 43)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_climb0"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(0, 258, 50, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_climb1"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(50, 258, 50, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_climb2"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(100, 258, 50, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_climb3"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(150, 258, 50, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_climb4"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(200, 258, 50, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_climb5"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(250, 258, 50, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_climb6"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(300, 258, 50, 43)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_a8ls1"]
 atlas = ExtResource("2_dqkch")
 region = Rect2(92, 204, 92, 51)
@@ -211,6 +239,32 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_climb0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_climb1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_climb2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_climb3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_climb4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_climb5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_climb6")
+}],
+"loop": 1,
+"name": &"climb",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_a8ls1")
 }, {
 "duration": 1.0,
@@ -323,7 +377,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"run",
-"speed": 10.0
+"speed": 9.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5h11f"]
@@ -338,8 +392,9 @@ script = ExtResource("1_g2els")
 position = Vector2(-0.5, -9)
 scale = Vector2(0.9916667, 1.025)
 sprite_frames = SubResource("SpriteFrames_5h11f")
-animation = &"idle"
+animation = &"run"
 autoplay = "idle"
+frame_progress = 0.83167994
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1336925630]
 position = Vector2(-4, 1)

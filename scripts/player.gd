@@ -1,42 +1,120 @@
-
 extends CharacterBody2D
 
 const SPEED = 130.0
 const JUMP_VELOCITY = -300.0
+const CLIMB_SPEED = 80.0
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
-func _physics_process(delta: float) -> void:
-	# Gravity
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+var _ladders: Array[Area2D] = []
+var _climbing := false
+var _feet_offset := 13.0
 
-	# Jump
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+
+func _ready() -> void:
+	add_to_group("player")
+	# Distance from the player's origin to the bottom of the collision shape.
+	var collision := $CollisionShape2D as CollisionShape2D
+	if collision.shape is CircleShape2D:
+		_feet_offset = collision.position.y + (collision.shape as CircleShape2D).radius
+
+func enter_ladder(ladder: Area2D) -> void:
+	if not _ladders.has(ladder):
+		_ladders.append(ladder)
+
+func exit_ladder(ladder: Area2D) -> void:
+	_ladders.erase(ladder)
+	if _ladders.is_empty():
+		_climbing = false
+
+func _physics_process(delta: float) -> void:
+	if GameState.dead:
+		_play("death")
+		velocity.x = 0
+		velocity += get_gravity() * delta
+		move_and_slide()
+		return
+	if GameState.finished:
+		_play("idle")
+		velocity = Vector2.ZERO
+		return
 
 	# Movement input
 	var direction := Input.get_axis("move_left", "move_right")
+	var climb_input := Input.get_axis("move_up", "move_down")
+
+	# Grab a ladder when pressing up or down on it
+	if not _climbing and not _ladders.is_empty() and climb_input != 0:
+		_climbing = true
+	if _climbing:
+		_climb(direction, climb_input)
+		return
+		
+	# Gravity
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+		
+	# Jump
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+		GameState.play_sfx("jump")
 
 	# Flip sprite
-	if direction > 0:
-		animated_sprite_2d.flip_h = false
-	elif direction < 0:
-		animated_sprite_2d.flip_h = true
+	_face(direction)
 
 	# Animations
 	if is_on_floor():
 		if direction == 0:
-			animated_sprite_2d.play("idle")
+			_play("idle")
 		else:
-			animated_sprite_2d.play("run")
+			_play("run")
 	else:
-		animated_sprite_2d.play("jump")
+		_play("jump")
 
-	# Horizontal movement
+#horiscontal movement
 	if direction != 0:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED * delta)
 
 	move_and_slide()
+
+
+func _climb(direction: float, climb_input: float) -> void:
+	velocity.x = direction * SPEED * 0.6
+	velocity.y = climb_input * CLIMB_SPEED
+
+	# Stop at the top of the ladder instead of floating above it
+	var top := INF
+	for ladder in _ladders:
+		top = minf(top, ladder.global_position.y)
+	var feet := global_position.y + _feet_offset
+	if climb_input < 0 and feet <= top - 2.0:
+		velocity.y = 0
+
+	if Input.is_action_just_pressed("jump"):
+		_climbing = false
+		velocity.y = JUMP_VELOCITY * 0.8
+		GameState.play_sfx("jump")
+
+	_face(direction)
+	_play("climb")
+	animated_sprite_2d.speed_scale = 1.0 if velocity.length() > 1.0 else 0.0
+
+	move_and_slide()
+	if climb_input > 0 and is_on_floor():
+		_climbing = false
+
+
+func _face(direction: float) -> void:
+	if direction > 0:
+		animated_sprite_2d.flip_h = false
+	elif direction < 0:
+		animated_sprite_2d.flip_h = true
+
+
+func _play(animation: StringName) -> void:
+	if animation != "climb":
+		animated_sprite_2d.speed_scale = 1.0
+	if animated_sprite_2d.sprite_frames.has_animation(animation):
+		animated_sprite_2d.play(animation)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqgb0c0g5on8j"
-path="res://.godot/imported/cmp.png-037bf5a49f9eef048bfc383b72f98737.ctex"
+uid="uid://tmts6uwtvoqx"
+path="res://.godot/imported/Hide-Sheet.png-c2faeffaebec706a103ecb4560d0bb67.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://_to_delete/cmp.png"
-dest_files=["res://.godot/imported/cmp.png-037bf5a49f9eef048bfc383b72f98737.ctex"]
+source_file="res://sprites/Legacy-Fantasy - High Forest 2.3/Mob/Snail/Hide-Sheet.png"
+dest_files=["res://.godot/imported/Hide-Sheet.png-c2faeffaebec706a103ecb4560d0bb67.ctex"]
 
 [params]
 
