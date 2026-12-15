@@ -1851,9 +1851,10 @@ script = ExtResource("16_jrm5b")
 shape = SubResource("RectangleShape2D_3")
 
 [node name="Player" parent="." unique_id=339175427 instance=ExtResource("18_kn0xh")]
-position = Vector2(24, -14)
+position = Vector2(35, -82)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1486617386]
+position = Vector2(-2, 0)
 zoom = Vector2(4, 4)
 limit_left = 0
 limit_top = -400

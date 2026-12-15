@@ -1,8 +1,11 @@
 extends CharacterBody2D
 
-const SPEED = 130.0
+const SPEED = 90.0
 const JUMP_VELOCITY = -300.0
 const CLIMB_SPEED = 80.0
+
+const ACCELERATION = 500.0
+const FRICTION = 600.0
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -13,7 +16,6 @@ var _feet_offset := 13.0
 
 func _ready() -> void:
 	add_to_group("player")
-	# Distance from the player's origin to the bottom of the collision shape.
 	var collision := $CollisionShape2D as CollisionShape2D
 	if collision.shape is CircleShape2D:
 		_feet_offset = collision.position.y + (collision.shape as CircleShape2D).radius
@@ -43,7 +45,7 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("move_left", "move_right")
 	var climb_input := Input.get_axis("move_up", "move_down")
 
-	# Grab a ladder when pressing up or down on it
+	# Grab a ladder
 	if not _climbing and not _ladders.is_empty() and climb_input != 0:
 		_climbing = true
 	if _climbing:
@@ -59,7 +61,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 		GameState.play_sfx("jump")
 
-	# Flip sprite
+	# Flip player
 	_face(direction)
 
 	# Animations
@@ -73,10 +75,9 @@ func _physics_process(delta: float) -> void:
 
 #horiscontal movement
 	if direction != 0:
-		velocity.x = direction * SPEED
+		velocity.x = move_toward(velocity.x, direction * SPEED, ACCELERATION * delta)
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED * delta)
-
+		velocity.x = move_toward(velocity.x, 0, FRICTION * delta)
 	move_and_slide()
 
 
@@ -84,7 +85,7 @@ func _climb(direction: float, climb_input: float) -> void:
 	velocity.x = direction * SPEED * 0.6
 	velocity.y = climb_input * CLIMB_SPEED
 
-	# Stop at the top of the ladder instead of floating above it
+	
 	var top := INF
 	for ladder in _ladders:
 		top = minf(top, ladder.global_position.y)
@@ -111,7 +112,6 @@ func _face(direction: float) -> void:
 		animated_sprite_2d.flip_h = false
 	elif direction < 0:
 		animated_sprite_2d.flip_h = true
-
 
 func _play(animation: StringName) -> void:
 	if animation != "climb":

@@ -1,14 +1,11 @@
 @tool
 extends Area2D
-## A climbable ladder. Its origin is the TOP of the ladder; set the height in tiles.
-## Place the top level with the ledge you want the player to climb onto.
 
 @export_range(1, 40) var height_tiles: int = 4:
 	set(value):
 		height_tiles = value
 		if is_node_ready():
 			_apply_height()
-
 
 func _ready() -> void:
 	_apply_height()
@@ -38,7 +35,6 @@ func _apply_height() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("enter_ladder"):
 		body.enter_ladder(self)
-
 
 func _on_body_exited(body: Node2D) -> void:
 	if body.has_method("exit_ladder"):
