@@ -60,6 +60,11 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 		GameState.play_sfx("jump")
+	
+	# Kill 
+	if Input.is_action_just_pressed("kill") and is_on_floor():
+		_play("attack")
+		GameState.play_sfx("attack")
 
 	# Flip player
 	_face(direction)
@@ -85,7 +90,6 @@ func _climb(direction: float, climb_input: float) -> void:
 	velocity.x = direction * SPEED * 0.6
 	velocity.y = climb_input * CLIMB_SPEED
 
-	
 	var top := INF
 	for ladder in _ladders:
 		top = minf(top, ladder.global_position.y)
@@ -118,3 +122,5 @@ func _play(animation: StringName) -> void:
 		animated_sprite_2d.speed_scale = 1.0
 	if animated_sprite_2d.sprite_frames.has_animation(animation):
 		animated_sprite_2d.play(animation)
+		
+	
