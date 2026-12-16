@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c0vxfxcbhgeo"]
 
-[ext_resource type="Script" path="res://scripts/patrol_enemy.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://sprites/Legacy-Fantasy - High Forest 2.3/Mob/Snail/walk-Sheet.png" id="2_sheet"]
-[ext_resource type="PackedScene" path="res://scenes/killzone.tscn" id="3_killzone"]
+[ext_resource type="Script" uid="uid://qvr68bblqisx" path="res://scripts/patrol_enemy.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://djouxnlwe1uq2" path="res://sprites/Legacy-Fantasy - High Forest 2.3/Mob/Snail/walk-Sheet.png" id="2_sheet"]
+[ext_resource type="PackedScene" uid="uid://bk00fkpdkq10i" path="res://scenes/killzone.tscn" id="3_killzone"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f0"]
 atlas = ExtResource("2_sheet")
@@ -63,25 +63,25 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_f7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
-"speed": 8
+"speed": 8.0
 }]
 
 [sub_resource type="RectangleShape2D" id="Shape_hit"]
 size = Vector2(22, 14)
 
-[node name="Snail" type="Node2D"]
+[node name="Snail" type="Node2D" unique_id=495768173]
 z_index = 4
 script = ExtResource("1_script")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=677505295]
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_main")
 autoplay = "default"
 
-[node name="Killzone" parent="." instance=ExtResource("3_killzone")]
+[node name="Killzone" parent="." unique_id=414601024 instance=ExtResource("3_killzone")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=377433524]
 position = Vector2(1, -7)
 shape = SubResource("Shape_hit")

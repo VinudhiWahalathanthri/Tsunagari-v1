@@ -1,18 +1,19 @@
 extends CharacterBody2D
 
-const SPEED = 90.0
+const SPEED = 100.0
 const JUMP_VELOCITY = -300.0
 const CLIMB_SPEED = 80.0
 
 const ACCELERATION = 500.0
 const FRICTION = 600.0
 
+var is_attacking := false
+
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
 var _ladders: Array[Area2D] = []
 var _climbing := false
 var _feet_offset := 13.0
-
 
 func _ready() -> void:
 	add_to_group("player")
