@@ -111,7 +111,6 @@ func _climb(direction: float, climb_input: float) -> void:
 	if climb_input > 0 and is_on_floor():
 		_climbing = false
 
-
 func _face(direction: float) -> void:
 	if direction > 0:
 		animated_sprite_2d.flip_h = false

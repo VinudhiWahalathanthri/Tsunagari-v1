@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://6ksmvp7mcjgs"]
+
+[ext_resource type="Texture2D" uid="uid://c1o8ciam2wb4h" path="res://sprites/Story/bg-outside.png" id="1_1octt"]
+[ext_resource type="Script" uid="uid://dm0h3fsraama5" path="res://scripts/story.gd" id="1_wq8l7"]
+[ext_resource type="Texture2D" uid="uid://bfwwtf8mcftu0" path="res://sprites/hinata.png" id="2_md1pp"]
+[ext_resource type="Texture2D" uid="uid://c3j7aewntiw0o" path="res://sprites/Story/kaito.png" id="4_of347"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5h11f"]
+
+[node name="Story" type="Control" unique_id=133133235]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wq8l7")
+
+[node name="Background" type="TextureRect" parent="." unique_id=2121118952]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_1octt")
+expand_mode = 1
+
+[node name="Hinata" type="TextureRect" parent="." unique_id=2082281971]
+layout_mode = 0
+offset_left = 672.0
+offset_top = 34.0
+offset_right = 1036.0
+offset_bottom = 791.0
+texture = ExtResource("2_md1pp")
+expand_mode = 1
+
+[node name="Kaito" type="TextureRect" parent="." unique_id=103876624]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 1.0
+offset_right = 369.0
+offset_bottom = 733.0
+texture = ExtResource("4_of347")
+expand_mode = 1
+
+[node name="DialogBox" type="PanelContainer" parent="." unique_id=749760276]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -576.5
+offset_top = -162.0
+offset_right = 576.5
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogBox" unique_id=1687341031]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="DialogBox/VBoxContainer" unique_id=468019908]
+layout_mode = 2
+text = "Kaito"
+label_settings = SubResource("LabelSettings_5h11f")
+
+[node name="Content" type="Label" parent="DialogBox/VBoxContainer" unique_id=425254510]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1058768515]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.05, 0.05, 1)
