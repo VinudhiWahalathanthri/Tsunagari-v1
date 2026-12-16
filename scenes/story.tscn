@@ -68,6 +68,9 @@ label_settings = SubResource("LabelSettings_5h11f")
 [node name="Content" type="Label" parent="DialogBox/VBoxContainer" unique_id=425254510]
 layout_mode = 2
 
+[node name="Translation" type="Label" parent="DialogBox/VBoxContainer" unique_id=1249344209]
+layout_mode = 2
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1058768515]
 layout_mode = 1
 anchors_preset = 15
