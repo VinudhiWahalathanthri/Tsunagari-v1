@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://khkjyn3605e6"]
+
+[ext_resource type="Texture2D" uid="uid://bmye4fqxmts8t" path="res://sprites/Story/dark-pink.png" id="1_keutu"]
+[ext_resource type="FontFile" uid="uid://dyn3sovce7xkl" path="res://fonts/PixelOperator8.ttf" id="2_6rnfd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5h11f"]
+font = ExtResource("2_6rnfd")
+font_size = 28
+
+[node name="The End" type="Control" unique_id=1772661787]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=44872873]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(28.930086, 16.287746)
+texture = ExtResource("1_keutu")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="." unique_id=585000823]
+layout_mode = 0
+offset_left = 485.0
+offset_top = 309.0
+offset_right = 647.0
+offset_bottom = 338.0
+text = "THE END"
+label_settings = SubResource("LabelSettings_5h11f")
+
+[node name="Label2" type="Label" parent="." unique_id=1207658095]
+layout_mode = 0
+offset_left = 483.0
+offset_top = 349.0
+offset_right = 673.0
+offset_bottom = 372.0
+text = "Thank you for playing <3"

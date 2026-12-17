@@ -1829,6 +1829,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("16_jrm5b")
+next_scene = "res://scenes/Level2.tscn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Finish" unique_id=1898020437]
 shape = SubResource("RectangleShape2D_3")

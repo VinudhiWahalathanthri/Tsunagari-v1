@@ -1,7 +1,7 @@
 
 extends Control
 
-const NEXT_SCENE = "res://scenes/Level1.tscn"
+const NEXT_SCENE = "res://scenes/main_menu.tscn"
 
 var dialogue = [
 	{

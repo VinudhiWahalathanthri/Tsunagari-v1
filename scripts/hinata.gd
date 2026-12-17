@@ -105,3 +105,5 @@ func theend() -> void:
 	end_tween.tween_property(end_text, "modulate:a", 1.0, 0.8)
 
 	await end_tween.finished
+	await get_tree().create_timer(2.5).timeout
+	get_tree().change_scene_to_file("res://scenes/Finish.tscn")

@@ -24,6 +24,15 @@ func _ready() -> void:
 		add_child(player)
 		_sfx[sound] = player
 
+	# Background music: quiet, looping, keeps playing across every scene
+	var music := AudioStreamPlayer.new()
+	music.stream = load("res://sounds/PerituneMaterial_Sakuya(chosic.com).mp3")
+	if music.stream is AudioStreamMP3:
+		music.stream.loop = true
+	music.volume_db = -20.0
+	add_child(music)
+	music.play()
+
 
 func _process(delta: float) -> void:
 	if started and not finished and not dead:

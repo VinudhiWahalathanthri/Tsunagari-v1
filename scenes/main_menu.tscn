@@ -51,7 +51,7 @@ offset_bottom = 40.0
 
 [node name="Start" type="TextureButton" parent="Control" unique_id=1561157502]
 layout_mode = 0
-offset_left = 667.0
+offset_left = 667.00006
 offset_top = 313.0
 offset_right = 1238.0
 offset_bottom = 437.0
@@ -89,6 +89,15 @@ scale = Vector2(2.1055424, 2.0032606)
 text = "QUIT"
 label_settings = SubResource("LabelSettings_5h11f")
 horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=86189007]
+offset_left = 685.0
+offset_top = 545.0
+offset_right = 867.0
+offset_bottom = 620.0
+text = "A / D - Move Left / Right
+Space - Jump
+↑ - Climb"
 
 [connection signal="pressed" from="Control/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Control/Quit" to="." method="_on_quit_pressed"]
