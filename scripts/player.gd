@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPEED = 120.0
+const SPEED = 160.0
 const JUMP_VELOCITY = -300.0
 const CLIMB_SPEED = 80.0
 
