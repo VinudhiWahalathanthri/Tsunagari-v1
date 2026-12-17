@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2eit6ug7ndl1"
-path="res://.godot/imported/WhatsApp Image 2026-12-17 at 3.29.37 PM.png-22595d3ba6366720282d135c72e31204.ctex"
+uid="uid://flg1q7avnbvj"
+path="res://.godot/imported/sky.jpg-6b8a9a1833c28510f9ba2599a868fd35.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Story/WhatsApp Image 2026-12-17 at 3.29.37 PM.png"
-dest_files=["res://.godot/imported/WhatsApp Image 2026-12-17 at 3.29.37 PM.png-22595d3ba6366720282d135c72e31204.ctex"]
+source_file="res://sprites/Story/sky.jpg"
+dest_files=["res://.godot/imported/sky.jpg-6b8a9a1833c28510f9ba2599a868fd35.ctex"]
 
 [params]
 

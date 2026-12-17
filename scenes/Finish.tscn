@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://c8207a8rh54u0"]
 
+[ext_resource type="Script" uid="uid://bxqf3vqltlvi5" path="res://scripts/finishstory.gd" id="1_1c5dw"]
 [ext_resource type="Texture2D" uid="uid://ddx7e3tntfs0i" path="res://sprites/Story/dark.jpg" id="1_3780h"]
 [ext_resource type="Texture2D" uid="uid://ba0aveewtsvgb" path="res://sprites/Story/hinata2.png" id="2_1c5dw"]
 [ext_resource type="Texture2D" uid="uid://dlm3ttn6cjw0" path="res://sprites/Story/kaito2.png" id="3_ik8wo"]
+[ext_resource type="Texture2D" uid="uid://dnnqydyer7aa4" path="res://sprites/Story/reunion.png" id="5_ik8wo"]
 
 [node name="Finish" type="Control" unique_id=1266266189]
 layout_mode = 3
@@ -11,6 +13,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_1c5dw")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1964163475]
 layout_mode = 1
@@ -38,3 +42,42 @@ offset_right = 384.0
 offset_bottom = 714.0
 texture = ExtResource("3_ik8wo")
 expand_mode = 1
+
+[node name="Reunion" type="TextureRect" parent="." unique_id=1217950207]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(28.72478, 17.997286)
+texture = ExtResource("5_ik8wo")
+expand_mode = 2
+
+[node name="DialogBox" type="PanelContainer" parent="." unique_id=1675441495]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -576.5
+offset_top = -136.0
+offset_right = 576.5
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogBox" unique_id=1673128667]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="DialogBox/VBoxContainer" unique_id=562364043]
+layout_mode = 2
+
+[node name="Content" type="Label" parent="DialogBox/VBoxContainer" unique_id=1892375712]
+layout_mode = 2
+
+[node name="Translation" type="Label" parent="DialogBox/VBoxContainer" unique_id=196534275]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1581337591]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 1)
