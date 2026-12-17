@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/moving_platform.tscn" id="5_platform"]
 [ext_resource type="PackedScene" uid="uid://dd1l1hgtdxmtm" path="res://scenes/Coin.tscn" id="6_coin"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="7_hud"]
+[ext_resource type="PackedScene" uid="uid://0w6axhbm5st6" path="res://scenes/hinata.tscn" id="8_xpq2v"]
 
 [node name="Level2" type="Node2D" unique_id=139697977]
 script = ExtResource("1_l6gr7")
@@ -248,3 +249,8 @@ position_smoothing_enabled = true
 position_smoothing_speed = 7.0
 
 [node name="HUD" parent="." unique_id=1469386442 instance=ExtResource("7_hud")]
+
+[node name="Hinata" parent="." unique_id=1761077403 instance=ExtResource("8_xpq2v")]
+position = Vector2(515, -128)
+DISTANCE = null
+SPEED = null
