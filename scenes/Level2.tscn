@@ -251,6 +251,4 @@ position_smoothing_speed = 7.0
 [node name="HUD" parent="." unique_id=1469386442 instance=ExtResource("7_hud")]
 
 [node name="Hinata" parent="." unique_id=1761077403 instance=ExtResource("8_xpq2v")]
-position = Vector2(515, -128)
-DISTANCE = null
-SPEED = null
+position = Vector2(489, -771)
