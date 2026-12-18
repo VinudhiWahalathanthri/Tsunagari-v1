@@ -131,7 +131,7 @@ func _face(direction: float) -> void:
 		animated_sprite_2d.flip_h = false
 	elif direction < 0:
 		animated_sprite_2d.flip_h = true
-		attack.position.x = -16.0 if animated_sprite_2d.flip_h else 16.0
+	attack.position.x = -20.0 if animated_sprite_2d.flip_h else 20.0
 
 func _play(animation: StringName) -> void:
 	if animation != "climb":

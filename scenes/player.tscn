@@ -406,6 +406,7 @@ shape = SubResource("CircleShape2D_5h11f")
 
 [node name="Attack" type="Area2D" parent="." unique_id=1257013236]
 position = Vector2(16, 0)
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attack" unique_id=2081517193]
 position = Vector2(-10, 1)
