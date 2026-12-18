@@ -10,6 +10,8 @@ const FRICTION = 600.0
 var is_attacking := false
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var attack: Area2D = $Attack
+
 
 var _ladders: Array[Area2D] = []
 var _climbing := false
@@ -62,15 +64,13 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 		GameState.play_sfx("jump")
 	
-	# Kill 
-	if Input.is_action_just_pressed("kill") and is_on_floor():
-		_play("attack")
-		GameState.play_sfx("attack")
+	# Attackk
+	if Input.is_action_just_pressed("kill") and is_on_floor() and not is_attacking:
+		print("Attacking")
+		_attack()
+		
+		_face(direction)
 
-	# Flip player
-	_face(direction)
-
-	# Animations
 	if is_on_floor():
 		if direction == 0:
 			_play("idle")
@@ -78,13 +78,26 @@ func _physics_process(delta: float) -> void:
 			_play("run")
 	else:
 		_play("jump")
-
-#horiscontal movement
+		
+	#horiscontal movement
 	if direction != 0:
 		velocity.x = move_toward(velocity.x, direction * SPEED, ACCELERATION * delta)
 	else:
 		velocity.x = move_toward(velocity.x, 0, FRICTION * delta)
 	move_and_slide()
+
+func _attack()-> void:
+	is_attacking = true
+	_play("kill")
+	print("Attacking now")
+	GameState.play_sfx("jump")
+	await get_tree().create_timer(0.15).timeout
+	for area in attack.get_overlapping_areas():
+		var enemy := get_parent()
+		if enemy.has_method("die"):
+			enemy.die()
+		await animated_sprite_2d.animation_finished
+		is_attacking = false
 
 
 func _climb(direction: float, climb_input: float) -> void:

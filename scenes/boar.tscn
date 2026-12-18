@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://blnllj0h45x7q"]
 
-[ext_resource type="Script" path="res://scripts/patrol_enemy.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://sprites/Legacy-Fantasy - High Forest 2.3/Mob/Boar/Walk/Walk-Base-Sheet.png" id="2_sheet"]
-[ext_resource type="PackedScene" path="res://scenes/killzone.tscn" id="3_killzone"]
+[ext_resource type="Script" uid="uid://qvr68bblqisx" path="res://scripts/patrol_enemy.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bf8lqj71plwca" path="res://sprites/Legacy-Fantasy - High Forest 2.3/Mob/Boar/Walk/Walk-Base-Sheet.png" id="2_sheet"]
+[ext_resource type="PackedScene" uid="uid://bk00fkpdkq10i" path="res://scenes/killzone.tscn" id="3_killzone"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f0"]
 atlas = ExtResource("2_sheet")
@@ -49,25 +49,37 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_f5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
-"speed": 10
+"speed": 10.0
 }]
 
 [sub_resource type="RectangleShape2D" id="Shape_hit"]
 size = Vector2(30, 16)
 
-[node name="Boar" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
+size = Vector2(31, 24)
+
+[node name="Boar" type="Node2D" unique_id=2098333]
 z_index = 4
 script = ExtResource("1_script")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=422182764]
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_main")
 autoplay = "default"
 
-[node name="Killzone" parent="." instance=ExtResource("3_killzone")]
+[node name="Killzone" parent="." unique_id=697473186 instance=ExtResource("3_killzone")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1234426021]
 position = Vector2(-2, -9)
 shape = SubResource("Shape_hit")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=1910641162]
+position = Vector2(-3, -9)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1195228209]
+position = Vector2(2.5, -3)
+shape = SubResource("RectangleShape2D_5h11f")

@@ -383,6 +383,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_5h11f"]
 radius = 12.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
+size = Vector2(20, 24)
+
 [node name="Player" type="CharacterBody2D" unique_id=1670385525]
 z_index = 5
 collision_layer = 2
@@ -394,7 +397,16 @@ scale = Vector2(0.9916667, 1.025)
 sprite_frames = SubResource("SpriteFrames_5h11f")
 animation = &"attack"
 autoplay = "idle"
+frame = 9
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1336925630]
 position = Vector2(-4, 1)
 shape = SubResource("CircleShape2D_5h11f")
+
+[node name="Attack" type="Area2D" parent="." unique_id=1257013236]
+position = Vector2(16, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attack" unique_id=2081517193]
+position = Vector2(-10, 1)
+shape = SubResource("RectangleShape2D_5h11f")
