@@ -10,11 +10,12 @@
 [ext_resource type="PackedScene" path="res://scenes/ladder.tscn" id="9_vbuca"]
 [ext_resource type="PackedScene" path="res://scenes/moving_platform.tscn" id="10_um3md"]
 [ext_resource type="PackedScene" uid="uid://dd1l1hgtdxmtm" path="res://scenes/Coin.tscn" id="11_wnofu"]
-[ext_resource type="PackedScene" path="res://scenes/snail.tscn" id="12_qwon6"]
-[ext_resource type="PackedScene" path="res://scenes/boar.tscn" id="13_7k372"]
-[ext_resource type="PackedScene" path="res://scenes/bee.tscn" id="14_ak7rx"]
+[ext_resource type="PackedScene" uid="uid://c0vxfxcbhgeo" path="res://scenes/snail.tscn" id="12_qwon6"]
+[ext_resource type="PackedScene" uid="uid://blnllj0h45x7q" path="res://scenes/boar.tscn" id="13_7k372"]
+[ext_resource type="PackedScene" uid="uid://cu5p1kru0kmbn" path="res://scenes/bee.tscn" id="14_ak7rx"]
 [ext_resource type="PackedScene" uid="uid://bk00fkpdkq10i" path="res://scenes/killzone.tscn" id="15_vgt1y"]
 [ext_resource type="Script" uid="uid://c63u6o1dad2q2" path="res://scripts/finish.gd" id="16_jrm5b"]
+[ext_resource type="FontFile" uid="uid://dyn3sovce7xkl" path="res://fonts/PixelOperator8.ttf" id="18_2ouud"]
 [ext_resource type="PackedScene" uid="uid://b158pte4r17b4" path="res://scenes/player.tscn" id="18_kn0xh"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="19_tjrcc"]
 
@@ -1202,6 +1203,10 @@ size = Vector2(460, 138)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
 size = Vector2(48, 64)
 
+[sub_resource type="LabelSettings" id="LabelSettings_r7dij"]
+font = ExtResource("18_2ouud")
+font_size = 11
+
 [node name="Level1" type="Node2D" unique_id=752951809]
 script = ExtResource("1_i2gr7")
 
@@ -1849,3 +1854,11 @@ position_smoothing_enabled = true
 position_smoothing_speed = 7.0
 
 [node name="HUD" parent="." unique_id=1710160840 instance=ExtResource("19_tjrcc")]
+
+[node name="Label" type="Label" parent="." unique_id=522502524]
+offset_left = 39.0
+offset_top = -80.0
+offset_right = 222.0
+offset_bottom = -57.0
+text = "PRESS K TO KILL ENEMY"
+label_settings = SubResource("LabelSettings_r7dij")

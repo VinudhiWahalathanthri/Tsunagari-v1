@@ -69,9 +69,11 @@ func _physics_process(delta: float) -> void:
 		print("Attacking")
 		_attack()
 		
-		_face(direction)
+	_face(direction)
 
-	if is_on_floor():
+	if is_attacking:
+		pass
+	elif is_on_floor():
 		if direction == 0:
 			_play("idle")
 		else:
@@ -86,18 +88,18 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, FRICTION * delta)
 	move_and_slide()
 
-func _attack()-> void:
+func _attack() -> void:
 	is_attacking = true
-	_play("kill")
+	_play("attack")
 	print("Attacking now")
 	GameState.play_sfx("jump")
 	await get_tree().create_timer(0.15).timeout
 	for area in attack.get_overlapping_areas():
-		var enemy := get_parent()
+		var enemy := area.get_parent()
 		if enemy.has_method("die"):
 			enemy.die()
-		await animated_sprite_2d.animation_finished
-		is_attacking = false
+	await animated_sprite_2d.animation_finished
+	is_attacking = false
 
 
 func _climb(direction: float, climb_input: float) -> void:
@@ -129,6 +131,7 @@ func _face(direction: float) -> void:
 		animated_sprite_2d.flip_h = false
 	elif direction < 0:
 		animated_sprite_2d.flip_h = true
+		attack.position.x = -16.0 if animated_sprite_2d.flip_h else 16.0
 
 func _play(animation: StringName) -> void:
 	if animation != "climb":

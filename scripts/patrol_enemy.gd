@@ -44,4 +44,3 @@ func die() -> void:
 	GameState.play_sfx("hurt")
 	var tween := create_tween()
 	tween.tween_property(self, "modulate", Color(1, 0.3, 0.3, 0), 0.3)
-	tween.tween_callback(queue_free)

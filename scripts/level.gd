@@ -1,8 +1,6 @@
 extends Node2D
-## Level root: counts the coins, resets the run and starts the clock on the first move.
 
-const START_ACTIONS := ["move_left", "move_right", "move_up", "move_down", "jump","kill"]
-
+const START_ACTIONS := ["move_left", "move_right", "move_up", "move_down", "jump","attack"]
 
 func _ready() -> void:
 	Engine.time_scale = 1.0

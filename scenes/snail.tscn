@@ -71,6 +71,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="Shape_hit"]
 size = Vector2(22, 14)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
+size = Vector2(34, 23)
+
 [node name="Snail" type="Node2D" unique_id=495768173]
 z_index = 4
 script = ExtResource("1_script")
@@ -85,3 +88,11 @@ autoplay = "default"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=377433524]
 position = Vector2(1, -7)
 shape = SubResource("Shape_hit")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=1040553377]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1218257557]
+position = Vector2(-1, -11)
+shape = SubResource("RectangleShape2D_5h11f")
