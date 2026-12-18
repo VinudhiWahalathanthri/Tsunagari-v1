@@ -56,7 +56,7 @@ Theres,
 - [Fantasy Knight – Free Pixelart Animated Character](https://aamatniekss.itch.io/fantasy-knight-free-pixelart-animated-character) by **aamatniekss** – Kaito's in-game animations.
 - [Brackeys' Platformer Bundle](https://brackeysgames.itch.io/brackeys-platformer-bundle) (CC0), including assets by **analogStudios**:
 - [Knight](https://analogstudios.itch.io/camelot)
-  
+  I used Ai (Chatgpt) to help me make the attack feature and solve some errors in the code. 
 ### Music
 - **"Sakuya" by PeriTune** – Downloaded from [Chosic](https://www.chosic.com/). Used as the main background music.
 - **"Time for Adventure"** by Brackeys and Sofia Thirslund – From Brackeys' Platformer Bundle (CC0).
